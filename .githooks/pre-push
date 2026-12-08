@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+# Each line on stdin: <local ref> <local sha> <remote ref> <remote sha>. Deleting a branch is always allowed.
+while read -r local_ref _ remote_ref _; do
+  [ "$local_ref" = "(delete)" ] && continue
+  case "$remote_ref" in
+    refs/heads/*) node scripts/check-branch-name.mjs "${remote_ref#refs/heads/}" ;;
+  esac
+done

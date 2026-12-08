@@ -1,0 +1,7 @@
+{
+  "all": true,
+  "include": ["src/**/*.ts", "server/**/*.ts"],
+  "exclude": ["src/main.tsx", "src/redirect.ts", "**/*.d.ts"],
+  "reporter": ["text-summary", "cobertura", "html"],
+  "reports-dir": "coverage"
+}

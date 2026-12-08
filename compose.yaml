@@ -1,0 +1,31 @@
+services:
+  portal:
+    build: .
+    init: true
+    restart: unless-stopped
+    user: '${PORTAL_UID:-1000}:${PORTAL_GID:-1000}'
+    environment:
+      VITE_CLIENT_ID: '${VITE_CLIENT_ID:?Set the Entra application client ID}'
+      VITE_TENANT_ID: '${VITE_TENANT_ID:?Set the Entra directory tenant ID}'
+      PORTAL_ADMIN_GROUP_ID: '${PORTAL_ADMIN_GROUP_ID:?Set the Entra group object ID}'
+      VITE_PORTAL_NAME: '${VITE_PORTAL_NAME:-AStA IT Portal}'
+      VITE_PORTAL_ICON: '${VITE_PORTAL_ICON:-}'
+    ports:
+      - '${PORTAL_BIND_ADDRESS:-127.0.0.1}:${PORTAL_PORT:-8080}:8080'
+    volumes:
+      - type: bind
+        source: ./user_data
+        target: /app/user_data
+        bind:
+          create_host_path: false
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:8080/healthz').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3

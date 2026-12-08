@@ -1,0 +1,8 @@
+{
+  "roles": {
+    "director": "Director",
+    "assistant": "Assistant",
+    "member": "Member"
+  },
+  "departments": {}
+}

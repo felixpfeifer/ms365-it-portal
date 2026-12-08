@@ -1,0 +1,23 @@
+{
+  "attribute": "extensionAttribute10",
+  "tags": [
+    {
+      "id": "function",
+      "label": "Function account",
+      "color": "brand",
+      "protected": true,
+      "description": "Shared role account"
+    },
+    {
+      "id": "device",
+      "label": "Device / bot",
+      "color": "informative",
+      "protected": true,
+      "description": "Printer, scanner or service account"
+    },
+    { "id": "admin", "label": "Admin", "color": "danger", "protected": true },
+    { "id": "hiwi", "label": "Hiwi", "color": "warning", "protected": true },
+    { "id": "staff", "label": "Angestellte", "color": "success", "protected": true },
+    { "id": "alumni", "label": "Alumni", "color": "subtle" }
+  ]
+}

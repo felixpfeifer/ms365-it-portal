@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-e2e
+package-lock.json
+coverage
+playwright-report
+test-results
+/user_data/
+CHANGELOG.md

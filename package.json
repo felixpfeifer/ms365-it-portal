@@ -1,0 +1,50 @@
+{
+  "name": "asta-it-portal",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:release": "node scripts/package-release.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-transform-types --experimental-loader ./tests/loader.mjs --test tests/*.test.mjs",
+    "test:coverage": "c8 npm test",
+    "test:ci": "c8 node --experimental-transform-types --experimental-loader ./tests/loader.mjs --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=junit.xml tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "lint": "oxlint --deny-warnings src server tests scripts vite.config.ts playwright.config.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "hooks:install": "node scripts/install-hooks.mjs"
+  },
+  "dependencies": {
+    "@azure/msal-browser": "^5.27.0",
+    "@azure/msal-react": "^5.7.4",
+    "@fluentui/react-components": "^9.75.1",
+    "@fluentui/react-icons": "^2.0.345",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-force-graph-2d": "^1.29.2",
+    "react-router-dom": "^7.18.5",
+    "recharts": "^3.10.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "c8": "^12.0.0",
+    "oxlint": "^1.90.0",
+    "prettier": "^3.9.10",
+    "typescript": "^7.0.2",
+    "vite": "^6.2.7"
+  },
+  "overrides": {
+    "glob": "^14.0.3",
+    "test-exclude": {
+      "minimatch": "^11.0.4"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-e2e
+/release/
+.env.local
+.env.*.local
+.env
+user_data/
+
+# Test and CI reports
+coverage
+junit.xml
+e2e-junit.xml
+playwright-report
+test-results

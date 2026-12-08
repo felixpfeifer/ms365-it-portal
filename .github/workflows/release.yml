@@ -1,0 +1,71 @@
+name: GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Build deployment archive
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [[ "$REF_TYPE" == tag ]]; then
+            npm run build:release -- "$REF_NAME"
+          else
+            npm run build:release
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portal-release
+          path: release/*.tar.gz
+          if-no-files-found: error
+
+  draft:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: portal-release
+          path: release
+      - name: Attach deployment archive to GitHub draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          archive="release/asta-it-portal-${TAG}.tar.gz"
+          if draft="$(gh release view "$TAG" --json isDraft --jq '.isDraft')"; then
+            if [[ "$draft" != true ]]; then
+              echo "Release $TAG is already published."
+              exit 1
+            fi
+            gh release upload "$TAG" "$archive" --clobber
+          else
+            gh release create "$TAG" "$archive" --verify-tag --draft --generate-notes
+          fi
