@@ -1,9 +1,5 @@
 # AStA IT Portal
 
-[![pipeline](https://gitlab.com/global-dynamics/asta/asta-it-portal/badges/main/pipeline.svg)](https://gitlab.com/global-dynamics/asta/asta-it-portal/-/pipelines)
-[![coverage](https://gitlab.com/global-dynamics/asta/asta-it-portal/badges/main/coverage.svg)](https://gitlab.com/global-dynamics/asta/asta-it-portal/-/jobs)
-[![release](https://gitlab.com/global-dynamics/asta/asta-it-portal/-/badges/release.svg)](https://gitlab.com/global-dynamics/asta/asta-it-portal/-/releases)
-
 One web UI for Entra ID, Exchange Online, and Microsoft 365. It uses delegated sign-in, so every action runs as **your** admin account and is limited by your own roles.
 
 | Page           | What it does                                                                                                                         |
@@ -146,26 +142,5 @@ After `npm ci`, run `npm run hooks:install` once in each clone. It sets the repo
 - **commit-msg** requires [Conventional Commits](https://www.conventionalcommits.org/) (`feat(users): …`, `fix: …`), because releases are built from them.
 
 Run `npm run format` to apply formatting, or `npm run format:check`, `npm run lint` and `npm test` separately. The linter disables `no-unused-expressions` to accommodate existing conditional expressions.
-
-## CI/CD on GitLab
-
-`.gitlab-ci.yml` runs on every push and merge request:
-
-| Job                        | Shown in the merge request as                                             |
-| -------------------------- | ------------------------------------------------------------------------- |
-| `format`, `lint`           | Pass/fail; lint findings in the Code Quality widget                       |
-| `unit-tests`               | Test report, coverage percentage, and covered/uncovered lines in the diff |
-| `e2e`                      | Test report; the Playwright HTML report, screenshots and traces as files  |
-| `audit`                    | Fails on npm advisories of high severity or above                         |
-| `sast`, `secret_detection` | GitLab's code scan and leaked-secret scan                                 |
-| `build`                    | Production build in `dist/`                                               |
-| `commit-style`             | Checks that the MR title is a Conventional Commit (used as squash commit) |
-
-One-time setup in the GitLab project:
-
-1. **Merge requests:** under _Settings → Merge requests_, enable _Pipelines must succeed_ and set _Squash commits_ to _Encourage_ or _Require_. Protect `main` under _Settings → Repository_.
-2. **Badges:** under _Settings → General → Badges_, add a pipeline badge (`%{gitlab_server}/%{project_path}/badges/%{default_branch}/pipeline.svg`) and a coverage badge (`…/coverage.svg`), linking to `%{gitlab_server}/%{project_path}/-/pipelines`.
-3. **Releases:** create a project access token (_Settings → Access tokens_) with role _Maintainer_ and scopes `api` and `write_repository`, and allow that role to push to `main`. Save it as the masked, protected CI/CD variable `GITLAB_TOKEN`. Every push to `main` then runs `release`: semantic-release picks the next version from the commits since the last tag (`fix` → patch, `feat` → minor, `!` → major), updates `CHANGELOG.md` and `package.json`, tags `vX.Y.Z` and creates a GitLab release. Without the variable, the job is skipped. Without an existing tag the first release is `1.0.0`; tag the current commit `v0.1.0` first to continue from there.
-4. **Dependency updates:** create a second project access token (role _Developer_ or higher, scopes `api`, `read_repository`, `write_repository`) and save it as `RENOVATE_TOKEN`. Then add a pipeline schedule (_Build → Pipeline schedules_), for example weekly, with the variable `SCHEDULE_TASK=renovate`. Renovate opens grouped update merge requests according to `renovate.json`; the code checks are skipped in that scheduled pipeline. Optionally add a read-only GitHub token as `GITHUB_COM_TOKEN` so the merge requests include release notes.
 
 CI jobs need runners: on gitlab.com the shared runners work out of the box (CI minutes apply); on a self-managed instance, ask the administrator or register a project runner. Security scanning results appear in more detail on GitLab Ultimate; on other tiers they are available as job artifacts.
