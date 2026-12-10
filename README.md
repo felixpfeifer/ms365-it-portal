@@ -1,5 +1,9 @@
 # AStA IT Portal
 
+[![CI](https://github.com/felixpfeifer/ms365-it-portal/actions/workflows/ci.yml/badge.svg)](https://github.com/felixpfeifer/ms365-it-portal/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/felixpfeifer/ms365-it-portal)](https://github.com/felixpfeifer/ms365-it-portal/releases)
+[![license](https://img.shields.io/github/license/felixpfeifer/ms365-it-portal)](LICENSE)
+
 One web UI for Entra ID, Exchange Online, and Microsoft 365. It uses delegated sign-in, so every action runs as **your** admin account and is limited by your own roles.
 
 | Page           | What it does                                                                                                                         |
@@ -128,7 +132,7 @@ browser errors and page crashes. Coverage includes mailbox autocomplete and gran
 tag saves, protected accounts, group membership changes, table pagination/filtering/CSV export, late responses
 after switching users, invalid saved preferences, and recovery from API failures.
 
-Run `npm run test:e2e` locally; GitHub Actions and GitLab CI run it on pushes and merge requests. The tenant is
+Run `npm run test:e2e` locally; GitHub Actions runs it on pushes and pull requests. The tenant is
 fictional: these tests never grant real access or modify Microsoft accounts. Ports 4173 and 4174 must be free
 so tests use fresh builds. For a faster production-only run, use `npm run test:e2e -- --project=chromium`.
 Failed tests save screenshots and traces in `test-results/`, with an HTML report in `playwright-report/`.
@@ -143,4 +147,23 @@ After `npm ci`, run `npm run hooks:install` once in each clone. It sets the repo
 
 Run `npm run format` to apply formatting, or `npm run format:check`, `npm run lint` and `npm test` separately. The linter disables `no-unused-expressions` to accommodate existing conditional expressions.
 
-CI jobs need runners: on gitlab.com the shared runners work out of the box (CI minutes apply); on a self-managed instance, ask the administrator or register a project runner. Security scanning results appear in more detail on GitLab Ultimate; on other tiers they are available as job artifacts.
+## CI/CD on GitHub
+
+`.github/workflows/ci.yml` runs on every push and pull request:
+
+| Job       | What it checks                                                                         |
+| --------- | -------------------------------------------------------------------------------------- |
+| `checks`  | Formatting, lint, unit tests, production build, and `npm audit` (high and above)       |
+| `e2e`     | Playwright browser tests; the report, screenshots and traces are uploaded as artifacts |
+| `codeql`  | CodeQL code scanning (results under _Security → Code scanning_)                        |
+| `secrets` | Gitleaks scan for leaked secrets                                                       |
+
+Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the deployment archive and attaches it to a draft GitHub release. Dependabot opens weekly, grouped update pull requests for npm packages and GitHub Actions.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[AGPL-3.0](LICENSE)

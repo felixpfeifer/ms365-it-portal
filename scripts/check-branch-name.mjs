@@ -2,13 +2,13 @@
 // Allowed:  <type>/<summary>        e.g. feat/bulk-export, fix/12-login-loop   (created by hand)
 //           <issue>-<type>-<summary> e.g. 12-feat-bulk-export                   (created from an issue
 //                                     titled "feat: bulk export", branch name template "%{id}-%{title}")
-//           main, renovate/...       (default branch and dependency updates)
+//           main, renovate/..., dependabot/...  (default branch and dependency updates)
 // Usage: node scripts/check-branch-name.mjs "<branch>"
 import { TYPES } from './conventional.mjs';
 
 const types = TYPES.join('|');
 const slug = '[a-z0-9][a-z0-9._-]*';
-const PATTERN = new RegExp(`^((${types})/${slug}|\\d+-(${types})-${slug}|main|renovate/.+)$`);
+const PATTERN = new RegExp(`^((${types})/${slug}|\\d+-(${types})-${slug}|main|renovate/.+|dependabot/.+)$`);
 
 const branch = process.argv[2] ?? '';
 if (!PATTERN.test(branch)) {

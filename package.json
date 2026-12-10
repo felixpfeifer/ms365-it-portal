@@ -2,6 +2,20 @@
   "name": "asta-it-portal",
   "private": true,
   "version": "1.1.0",
+  "description": "One web UI for Entra ID, Exchange Online, and Microsoft 365 administration with delegated sign-in.",
+  "license": "AGPL-3.0-only",
+  "author": "Felix Pfeifer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/felixpfeifer/ms365-it-portal.git"
+  },
+  "homepage": "https://github.com/felixpfeifer/ms365-it-portal#readme",
+  "bugs": {
+    "url": "https://github.com/felixpfeifer/ms365-it-portal/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -22,8 +36,6 @@
     "@azure/msal-browser": "^5.27.0",
     "@azure/msal-react": "^5.7.4",
     "@fluentui/react-components": "^9.75.3",
-    "@fluentui/react-icons": "^2.0.345",
-    "@fluentui/react-components": "^9.75.1",
     "@fluentui/react-icons": "^2.0.347",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
