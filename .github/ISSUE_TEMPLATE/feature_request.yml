@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a new feature or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the admin task that is hard or impossible today.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should it work in the portal? Which page would it belong to?
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Microsoft Graph or Exchange permissions
+      description: Does it need new delegated permissions or admin roles? Leave empty if unsure.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

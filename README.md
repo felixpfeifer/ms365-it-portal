@@ -1,8 +1,8 @@
 # AStA IT Portal
 
-[![pipeline](https://gitlab.com/global-dynamics/asta/asta-it-portal/badges/main/pipeline.svg)](https://gitlab.com/global-dynamics/asta/asta-it-portal/-/pipelines)
-[![coverage](https://gitlab.com/global-dynamics/asta/asta-it-portal/badges/main/coverage.svg)](https://gitlab.com/global-dynamics/asta/asta-it-portal/-/jobs)
-[![release](https://gitlab.com/global-dynamics/asta/asta-it-portal/-/badges/release.svg)](https://gitlab.com/global-dynamics/asta/asta-it-portal/-/releases)
+[![CI](https://github.com/felixpfeifer/ms365-it-portal/actions/workflows/ci.yml/badge.svg)](https://github.com/felixpfeifer/ms365-it-portal/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/felixpfeifer/ms365-it-portal)](https://github.com/felixpfeifer/ms365-it-portal/releases)
+[![license](https://img.shields.io/github/license/felixpfeifer/ms365-it-portal)](LICENSE)
 
 One web UI for Entra ID, Exchange Online, and Microsoft 365. It uses delegated sign-in, so every action runs as **your** admin account and is limited by your own roles.
 
@@ -132,7 +132,7 @@ browser errors and page crashes. Coverage includes mailbox autocomplete and gran
 tag saves, protected accounts, group membership changes, table pagination/filtering/CSV export, late responses
 after switching users, invalid saved preferences, and recovery from API failures.
 
-Run `npm run test:e2e` locally; GitHub Actions and GitLab CI run it on pushes and merge requests. The tenant is
+Run `npm run test:e2e` locally; GitHub Actions runs it on pushes and pull requests. The tenant is
 fictional: these tests never grant real access or modify Microsoft accounts. Ports 4173 and 4174 must be free
 so tests use fresh builds. For a faster production-only run, use `npm run test:e2e -- --project=chromium`.
 Failed tests save screenshots and traces in `test-results/`, with an HTML report in `playwright-report/`.
@@ -147,25 +147,23 @@ After `npm ci`, run `npm run hooks:install` once in each clone. It sets the repo
 
 Run `npm run format` to apply formatting, or `npm run format:check`, `npm run lint` and `npm test` separately. The linter disables `no-unused-expressions` to accommodate existing conditional expressions.
 
-## CI/CD on GitLab
+## CI/CD on GitHub
 
-`.gitlab-ci.yml` runs on every push and merge request:
+`.github/workflows/ci.yml` runs on every push and pull request:
 
-| Job                        | Shown in the merge request as                                             |
-| -------------------------- | ------------------------------------------------------------------------- |
-| `format`, `lint`           | Pass/fail; lint findings in the Code Quality widget                       |
-| `unit-tests`               | Test report, coverage percentage, and covered/uncovered lines in the diff |
-| `e2e`                      | Test report; the Playwright HTML report, screenshots and traces as files  |
-| `audit`                    | Fails on npm advisories of high severity or above                         |
-| `sast`, `secret_detection` | GitLab's code scan and leaked-secret scan                                 |
-| `build`                    | Production build in `dist/`                                               |
-| `commit-style`             | Checks that the MR title is a Conventional Commit (used as squash commit) |
+| Job       | What it checks                                                                         |
+| --------- | -------------------------------------------------------------------------------------- |
+| `checks`  | Formatting, lint, unit tests, production build, and `npm audit` (high and above)       |
+| `e2e`     | Playwright browser tests; the report, screenshots and traces are uploaded as artifacts |
+| `codeql`  | CodeQL code scanning (results under _Security → Code scanning_)                        |
+| `secrets` | Gitleaks scan for leaked secrets                                                       |
 
-One-time setup in the GitLab project:
+Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the deployment archive and attaches it to a draft GitHub release. Dependabot opens weekly, grouped update pull requests for npm packages and GitHub Actions.
 
-1. **Merge requests:** under _Settings → Merge requests_, enable _Pipelines must succeed_ and set _Squash commits_ to _Encourage_ or _Require_. Protect `main` under _Settings → Repository_.
-2. **Badges:** under _Settings → General → Badges_, add a pipeline badge (`%{gitlab_server}/%{project_path}/badges/%{default_branch}/pipeline.svg`) and a coverage badge (`…/coverage.svg`), linking to `%{gitlab_server}/%{project_path}/-/pipelines`.
-3. **Releases:** create a project access token (_Settings → Access tokens_) with role _Maintainer_ and scopes `api` and `write_repository`, and allow that role to push to `main`. Save it as the masked, protected CI/CD variable `GITLAB_TOKEN`. Every push to `main` then runs `release`: semantic-release picks the next version from the commits since the last tag (`fix` → patch, `feat` → minor, `!` → major), updates `CHANGELOG.md` and `package.json`, tags `vX.Y.Z` and creates a GitLab release. Without the variable, the job is skipped. Without an existing tag the first release is `1.0.0`; tag the current commit `v0.1.0` first to continue from there.
-4. **Dependency updates:** create a second project access token (role _Developer_ or higher, scopes `api`, `read_repository`, `write_repository`) and save it as `RENOVATE_TOKEN`. Then add a pipeline schedule (_Build → Pipeline schedules_), for example weekly, with the variable `SCHEDULE_TASK=renovate`. Renovate opens grouped update merge requests according to `renovate.json`; the code checks are skipped in that scheduled pipeline. Optionally add a read-only GitHub token as `GITHUB_COM_TOKEN` so the merge requests include release notes.
+## Contributing
 
-CI jobs need runners: on gitlab.com the shared runners work out of the box (CI minutes apply); on a self-managed instance, ask the administrator or register a project runner. Security scanning results appear in more detail on GitLab Ultimate; on other tiers they are available as job artifacts.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[AGPL-3.0](LICENSE)
