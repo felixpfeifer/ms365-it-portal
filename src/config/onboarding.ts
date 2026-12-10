@@ -71,14 +71,24 @@ export function configureOnboarding(value: unknown) {
   onboarding = config as OnboardingConfig;
 }
 
+// Uniform integer in [0, max) without modulo bias: mask to the next power of two and reject draws >= max.
+function randomInt(max: number): number {
+  const mask = 2 ** Math.ceil(Math.log2(max)) - 1;
+  const buf = new Uint32Array(1);
+  do crypto.getRandomValues(buf);
+  while ((buf[0] & mask) >= max);
+  return buf[0] & mask;
+}
+
 export function generatePassword(len = 16): string {
   const sets = ['ABCDEFGHJKLMNPQRSTUVWXYZ', 'abcdefghijkmnopqrstuvwxyz', '23456789', '!#$%&*+-?@'];
   const all = sets.join('');
-  const rnd = crypto.getRandomValues(new Uint32Array(len));
-  const chars = Array.from(rnd, (n, i) => (i < sets.length ? sets[i][n % sets[i].length] : all[n % all.length]));
-  const swap = crypto.getRandomValues(new Uint32Array(len));
+  const chars = Array.from({ length: len }, (_, i) => {
+    const set = i < sets.length ? sets[i] : all;
+    return set[randomInt(set.length)];
+  });
   for (let i = len - 1; i > 0; i--) {
-    const j = swap[i] % (i + 1);
+    const j = randomInt(i + 1);
     [chars[i], chars[j]] = [chars[j], chars[i]];
   }
   // A leading + - @ would be prefixed with ' by the CSV export, so the exported password would be wrong.

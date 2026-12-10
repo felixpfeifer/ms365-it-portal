@@ -91,7 +91,7 @@ async function serve(req: IncomingMessage, res: ServerResponse) {
   // Only serve the built entry points and Vite assets. Route navigation uses the SPA entry point.
   const asset = /^\/assets\/[\w.-]+\.(?:js|css)$/.test(path);
   const entry = path === '/redirect.html' || path === '/index.html';
-  if (!asset && !entry && !/^\/(?:[\w-]+\/?)*$/.test(path)) {
+  if (!asset && !entry && !/^\/(?:[\w-]+\/)*[\w-]*$/.test(path)) {
     return send(res, 404, { error: { message: 'Not found' } });
   }
   if (path.startsWith('/api/') || path.startsWith('/graph/') || path.toLowerCase().startsWith('/user_data/')) {

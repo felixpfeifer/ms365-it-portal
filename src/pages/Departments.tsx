@@ -285,7 +285,7 @@ export default function Departments() {
         mailNickname: nick,
         securityEnabled: true,
         groupTypes: ['DynamicMembership'],
-        membershipRule: `(user.department -eq "${dept.replace(/"/g, '\\"')}")`,
+        membershipRule: `(user.department -eq "${dept.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}")`,
         membershipRuleProcessingState: 'On',
       });
       notify('success', `Dynamic group "Dept - ${dept}" created`);
