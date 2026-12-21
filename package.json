@@ -33,27 +33,27 @@
     "hooks:install": "node scripts/install-hooks.mjs"
   },
   "dependencies": {
-    "@azure/msal-browser": "^5.31.2",
-    "@azure/msal-react": "^5.9.0",
+    "@azure/msal-browser": "^5.32.0",
+    "@azure/msal-react": "^5.9.1",
     "@fluentui/react-components": "^9.75.3",
     "@fluentui/react-icons": "^2.0.348",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-force-graph-2d": "^1.29.3",
-    "react-router-dom": "^7.18.7",
+    "react-force-graph-2d": "^1.29.4",
+    "react-router-dom": "^7.18.8",
     "recharts": "^3.11.3"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "c8": "^12.0.0",
-    "oxlint": "^1.97.0",
-    "prettier": "^3.10.2",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2"
+    "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   },
   "overrides": {
     "glob": "^14.0.3",
